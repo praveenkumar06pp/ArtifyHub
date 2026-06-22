@@ -1,4 +1,4 @@
-package com.artifyhub.entity;
+package com.example.demo.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
