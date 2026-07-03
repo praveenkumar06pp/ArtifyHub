@@ -1,6 +1,6 @@
 package com.example.demo.entity;
 
-package com.example.demo.entity;
+
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
@@ -13,7 +13,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 @Entity
 @Table(name="system_users")
-public class SystemUser {
+public class Refer {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
@@ -28,7 +28,7 @@ public class SystemUser {
     private String fullName;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private UserRole role;
+
     
     public long getId() {
         return id;
@@ -60,21 +60,6 @@ public class SystemUser {
     public void setFullName(String fullName) {
         this.fullName = fullName;
     }
-    public UserRole getRole() {
-        return role;
-    }
-    public void setRole(UserRole role) {
-        this.role = role;
-    }
-    public SystemUser(long id, String username, String password, String email, String fullName, UserRole role) {
-        this.id = id;
-        this.username = username;
-        this.password = password;
-        this.email = email;
-        this.fullName = fullName;
-        this.role = role;
-    }
-
     
 }
 
