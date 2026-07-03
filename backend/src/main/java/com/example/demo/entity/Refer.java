@@ -14,6 +14,13 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name="system_users")
 public class Refer {
+    public Refer(long id, String username, String password, String email, String fullName) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.email = email;
+        this.fullName = fullName;
+    }
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
