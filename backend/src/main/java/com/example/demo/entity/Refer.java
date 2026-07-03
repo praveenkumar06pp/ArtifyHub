@@ -1,7 +1,4 @@
 package com.example.demo.entity;
-
-
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -14,13 +11,6 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name="system_users")
 public class Refer {
-    public Refer(long id, String username, String password, String email, String fullName) {
-        this.id = id;
-        this.username = username;
-        this.password = password;
-        this.email = email;
-        this.fullName = fullName;
-    }
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
@@ -68,5 +58,12 @@ public class Refer {
         this.fullName = fullName;
     }
     
+    public Refer(long id, String username, String password, String email, String fullName) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.email = email;
+        this.fullName = fullName;
+    }
 }
 
