@@ -1,5 +1,15 @@
 package com.example.demo.service;
 
-public class TransactionOrchestrationService {
-    
+import java.util.List;
+
+import com.example.demo.dto.TransactionResultDto;
+
+public interface TransactionOrchestrationService {
+
+    TransactionResultDto purchaseArtwork(Long artworkId);
+
+    List<TransactionResultDto> getCollectorHistory(Long collectorId);
+
+    List<TransactionResultDto> getPlatformTransactions();
+
 }
