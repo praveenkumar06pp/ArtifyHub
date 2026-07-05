@@ -1,5 +1,15 @@
 package com.example.demo.repository;
 
-public class ArtTransactionRepository {
-    
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.example.demo.entity.ArtTransaction;
+
+@Repository
+public interface ArtTransactionRepository extends JpaRepository<ArtTransaction, Long> {
+
+    List<ArtTransaction> findByCollectorId(Long collectorId);
+
 }

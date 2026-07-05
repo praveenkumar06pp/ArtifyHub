@@ -1,5 +1,15 @@
 package com.example.demo.repository;
 
-public class ArtistPortfolioRepository {
-    
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.example.demo.entity.ArtistPortfolio;
+
+@Repository
+public interface ArtistPortfolioRepository extends JpaRepository<ArtistPortfolio, Long> {
+
+    Optional<ArtistPortfolio> findByAccountId(Long accountId);
+
 }
