@@ -1,5 +1,17 @@
 package com.example.demo.repository;
 
-public class PlatformAccountRepository {
-    
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.example.demo.entity.PlatformAccount;
+
+@Repository
+public interface PlatformAccountRepository extends JpaRepository<PlatformAccount, Long> {
+
+    Optional<PlatformAccount> findByEmail(String email);
+
+    Optional<PlatformAccount> findByUsername(String username);
+
 }
