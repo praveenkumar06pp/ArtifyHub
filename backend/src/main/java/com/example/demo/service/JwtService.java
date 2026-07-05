@@ -1,7 +1,8 @@
-package com.example.demo.config;
+package com.example.demo.service;
 
 import java.security.Key;
 import java.util.Date;
+import java.util.function.Function;
 
 import javax.crypto.SecretKey;
 
@@ -15,10 +16,10 @@ import io.jsonwebtoken.security.Keys;
 @Service
 public class JwtService {
 
-    @Value("${jwt.secret:ThisIsAVeryStrongSecretKeyForJwtAuthentication2026}")
+    @Value("${jwt.secret}")
     private String jwtSecret;
 
-    @Value("${jwt.expiration:86400000}")
+    @Value("${jwt.expiration}")
     private long jwtExpiration;
 
     private Key getSigningKey() {
@@ -37,21 +38,19 @@ public class JwtService {
     }
 
     public String extractUsername(String token) {
-
-        return extractAllClaims(token).getSubject();
+        return extractClaim(token, Claims::getSubject);
     }
 
-    public boolean isTokenValid(String token, String username) {
-
-        return username.equals(extractUsername(token))
-                && !isTokenExpired(token);
+    public Date extractExpiration(String token) {
+        return extractClaim(token, Claims::getExpiration);
     }
 
-    private boolean isTokenExpired(String token) {
+    public <T> T extractClaim(String token,
+                              Function<Claims, T> resolver) {
 
-        return extractAllClaims(token)
-                .getExpiration()
-                .before(new Date());
+        Claims claims = extractAllClaims(token);
+
+        return resolver.apply(claims);
     }
 
     public Claims extractAllClaims(String token) {
@@ -61,6 +60,20 @@ public class JwtService {
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
+    }
+
+    private boolean isTokenExpired(String token) {
+
+        return extractExpiration(token).before(new Date());
+    }
+
+    public boolean isTokenValid(String token,
+                                String username) {
+
+        String extractedUsername = extractUsername(token);
+
+        return extractedUsername.equals(username)
+                && !isTokenExpired(token);
     }
 
 }
