@@ -1,24 +1,22 @@
 package com.example.demo.entity;
 
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-
-import org.hibernate.annotations.CreationTimestamp;
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
 
-@Entity
-@Table(name = "artwork_listing")
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
+@Table(name = "artwork_listing")
 public class ArtworkListing {
 
     @Id
@@ -38,27 +36,28 @@ public class ArtworkListing {
     @Column(nullable = false)
     private BigDecimal price;
 
-    @Column(nullable = false, length = 500)
+    @Column(name = "media_url", nullable = false, length = 500)
     private String mediaUrl;
 
-    @Column(nullable = false)
+    @Column(name = "availability_status", nullable = false)
     @Builder.Default
     private String availabilityStatus = "AVAILABLE";
 
+    @Column(nullable = true)
     private String category;
 
     @Column(length = 500)
     private String tags;
 
-    @Column(nullable = false)
+    @Column(name = "like_count", nullable = false)
     @Builder.Default
     private Integer likeCount = 0;
 
-    @Column(nullable = false)
+    @Column(name = "view_count", nullable = false)
     @Builder.Default
     private Integer viewCount = 0;
 
-    @Column(nullable = false)
+    @Column(name = "is_featured", nullable = false)
     @Builder.Default
     private Boolean isFeatured = false;
 
@@ -66,28 +65,12 @@ public class ArtworkListing {
     private Long version;
 
     @CreationTimestamp
-    @Column(nullable = false, updatable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    @OneToOne(mappedBy = "artwork",
-            fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "artwork", fetch = FetchType.LAZY)
     private ArtTransaction transaction;
 
-    @OneToMany(mappedBy = "artwork",
-            cascade = CascadeType.ALL,
-            fetch = FetchType.LAZY)
-    @Builder.Default
-    private List<ArtworkLike> likes = new ArrayList<>();
-
-    @OneToMany(mappedBy = "artwork",
-            cascade = CascadeType.ALL,
-            fetch = FetchType.LAZY)
-    @Builder.Default
-    private List<WishlistItem> wishlistItems = new ArrayList<>();
-
-    @OneToMany(mappedBy = "artwork",
-            cascade = CascadeType.ALL,
-            fetch = FetchType.LAZY)
-    @Builder.Default
-    private List<ArtworkComment> comments = new ArrayList<>();
+    @OneToMany(mappedBy = "artwork", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<ArtworkLike> likes;
 }

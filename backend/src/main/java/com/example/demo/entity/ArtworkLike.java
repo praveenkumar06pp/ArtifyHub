@@ -6,17 +6,12 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Entity
-@Table(
-    name = "artwork_like",
-    uniqueConstraints = {
-        @UniqueConstraint(columnNames = {"account_id", "artwork_id"})
-    }
-)
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
+@Table(name = "artwork_like", uniqueConstraints = @UniqueConstraint(columnNames = {"account_id", "artwork_id"}))
 public class ArtworkLike {
 
     @Id

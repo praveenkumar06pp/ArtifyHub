@@ -1,22 +1,21 @@
 package com.example.demo.entity;
 
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
-
-import org.hibernate.annotations.CreationTimestamp;
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
 
-@Entity
-@Table(name = "art_transaction")
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
+@Table(name = "art_transaction")
 public class ArtTransaction {
 
     @Id
@@ -28,10 +27,10 @@ public class ArtTransaction {
     private PlatformAccount collector;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "artwork_id", nullable = false, unique = true)
+    @JoinColumn(name = "artwork_id", unique = true, nullable = false)
     private ArtworkListing artwork;
 
-    @Column(nullable = false)
+    @Column(name = "transaction_amount", nullable = false)
     private BigDecimal transactionAmount;
 
     @Column(nullable = false)
@@ -39,6 +38,6 @@ public class ArtTransaction {
     private String status = "COMPLETED";
 
     @CreationTimestamp
-    @Column(nullable = false, updatable = false)
+    @Column(name = "purchase_date", nullable = false, updatable = false)
     private LocalDateTime purchaseDate;
 }

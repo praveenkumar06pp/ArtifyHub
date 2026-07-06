@@ -1,23 +1,21 @@
 package com.example.demo.entity;
 
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-
-import org.hibernate.annotations.CreationTimestamp;
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
 
-@Entity
-@Table(name = "platform_account")
+import java.time.LocalDateTime;
+import java.util.List;
+
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
+@Table(name = "platform_account")
 public class PlatformAccount {
 
     @Id
@@ -30,44 +28,35 @@ public class PlatformAccount {
     @Column(nullable = true)
     private String username;
 
-    @Column(nullable = false)
+    @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
     @Column(nullable = false)
     private String role;
 
+    @Column(name = "avatar_url", nullable = true)
     private String avatarUrl;
 
-    @Column(nullable = false)
+    @Column(name = "is_active", nullable = false)
     @Builder.Default
     private Boolean isActive = true;
 
     @CreationTimestamp
-    @Column(nullable = false, updatable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    @OneToOne(mappedBy = "account",
-            cascade = CascadeType.ALL,
-            fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "account", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private ArtistPortfolio artistPortfolio;
 
-    @OneToMany(mappedBy = "collector",
-            fetch = FetchType.LAZY)
-    @Builder.Default
-    private List<ArtTransaction> transactions = new ArrayList<>();
+    @OneToMany(mappedBy = "collector", fetch = FetchType.LAZY)
+    private List<ArtTransaction> transactions;
 
-    @OneToMany(mappedBy = "account",
-            fetch = FetchType.LAZY)
-    @Builder.Default
-    private List<ArtworkLike> likes = new ArrayList<>();
+    @OneToMany(mappedBy = "account", fetch = FetchType.LAZY)
+    private List<ArtworkLike> likes;
 
-    @OneToMany(mappedBy = "account",
-            fetch = FetchType.LAZY)
-    @Builder.Default
-    private List<WishlistItem> wishlistItems = new ArrayList<>();
+    @OneToMany(mappedBy = "account", fetch = FetchType.LAZY)
+    private List<WishlistItem> wishlistItems;
 
-    @OneToMany(mappedBy = "follower",
-            fetch = FetchType.LAZY)
-    @Builder.Default
-    private List<ArtistFollow> following = new ArrayList<>();
+    @OneToMany(mappedBy = "follower", fetch = FetchType.LAZY)
+    private List<ArtistFollow> follows;
 }

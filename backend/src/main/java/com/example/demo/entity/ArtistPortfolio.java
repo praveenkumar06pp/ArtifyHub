@@ -1,21 +1,20 @@
 package com.example.demo.entity;
 
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Entity
-@Table(name = "artist_portfolio")
+import java.math.BigDecimal;
+import java.util.List;
+
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
+@Table(name = "artist_portfolio")
 public class ArtistPortfolio {
 
     @Id
@@ -23,49 +22,39 @@ public class ArtistPortfolio {
     private Long id;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "account_id",
-            nullable = false,
-            unique = true)
+    @JoinColumn(name = "account_id", nullable = false)
     private PlatformAccount account;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "biography", columnDefinition = "TEXT")
     private String biography;
 
     @Column(length = 500)
     private String skills;
 
-    @Column(length = 500)
-    private String specializations;
-
+    @Column(name = "portfolio_url", nullable = true)
     private String portfolioUrl;
 
-    private String websiteUrl;
-
+    @Column(name = "instagram_url", nullable = true)
     private String instagramUrl;
 
+    @Column(name = "twitter_url", nullable = true)
     private String twitterUrl;
 
-    @Column(nullable = false)
+    @Column(name = "total_sales_volume", nullable = false)
     @Builder.Default
     private BigDecimal totalSalesVolume = BigDecimal.ZERO;
 
-    @Column(nullable = false)
+    @Column(name = "follower_count", nullable = false)
     @Builder.Default
     private Integer followerCount = 0;
 
-    @Column(nullable = false)
+    @Column(name = "is_featured", nullable = false)
     @Builder.Default
     private Boolean isFeatured = false;
 
-    @OneToMany(mappedBy = "portfolio",
-            cascade = CascadeType.ALL,
-            fetch = FetchType.LAZY)
-    @Builder.Default
-    private List<ArtworkListing> artworks = new ArrayList<>();
+    @OneToMany(mappedBy = "portfolio", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<ArtworkListing> artworks;
 
-    @OneToMany(mappedBy = "artistPortfolio",
-            cascade = CascadeType.ALL,
-            fetch = FetchType.LAZY)
-    @Builder.Default
-    private List<ArtistFollow> followers = new ArrayList<>();
+    @OneToMany(mappedBy = "artistPortfolio", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<ArtistFollow> followers;
 }
