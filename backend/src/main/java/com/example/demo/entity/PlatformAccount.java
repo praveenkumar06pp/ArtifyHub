@@ -55,7 +55,7 @@ public class PlatformAccount {
     private List<ArtworkLike> likes;
 
     @OneToMany(mappedBy = "account", fetch = FetchType.LAZY)
-    private List<WishlistItem> wishlistItems;
+    private List<Wishlistitem> wishlistItems;
 
     @OneToMany(mappedBy = "follower", fetch = FetchType.LAZY)
     private List<ArtistFollow> follows;
