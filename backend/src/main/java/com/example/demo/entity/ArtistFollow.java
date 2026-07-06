@@ -6,17 +6,12 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Entity
-@Table(
-    name = "artist_follow",
-    uniqueConstraints = {
-        @UniqueConstraint(columnNames = {"follower_id", "artist_portfolio_id"})
-    }
-)
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
+@Table(name = "artist_follow", uniqueConstraints = @UniqueConstraint(columnNames = {"follower_id", "artist_portfolio_id"}))
 public class ArtistFollow {
 
     @Id
@@ -30,5 +25,4 @@ public class ArtistFollow {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "artist_portfolio_id", nullable = false)
     private ArtistPortfolio artistPortfolio;
-
 }

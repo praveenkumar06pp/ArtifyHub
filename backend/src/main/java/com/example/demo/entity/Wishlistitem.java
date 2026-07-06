@@ -6,17 +6,12 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Entity
-@Table(
-    name = "wishlist_item",
-    uniqueConstraints = {
-        @UniqueConstraint(columnNames = {"account_id", "artwork_id"})
-    }
-)
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
+@Table(name = "wishlist_item", uniqueConstraints = @UniqueConstraint(columnNames = {"account_id", "artwork_id"}))
 public class Wishlistitem {
 
     @Id
@@ -30,5 +25,4 @@ public class Wishlistitem {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "artwork_id", nullable = false)
     private ArtworkListing artwork;
-
 }
