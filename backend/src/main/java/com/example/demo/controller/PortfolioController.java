@@ -1,37 +1,38 @@
 package com.example.demo.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
-
 import com.example.demo.dto.PortfolioStatsDto;
 import com.example.demo.dto.PortfolioUpdateDto;
+import com.example.demo.entity.ArtistPortfolio;
 import com.example.demo.service.PortfolioService;
-
-import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/portfolio")
-@CrossOrigin(origins = "*")
+@RequestMapping("/api/portfolios")
+@RequiredArgsConstructor
 public class PortfolioController {
 
-    @Autowired
-    private PortfolioService portfolioService;
+    private final PortfolioService portfolioService;
 
-    @PutMapping("/{id}")
-    @PreAuthorize("hasRole('ARTIST')")
-    public PortfolioUpdateDto updatePortfolio(
-            @PathVariable Long id,
-            @Valid @RequestBody PortfolioUpdateDto dto) {
+    @GetMapping("/me")
+    @PreAuthorize("hasRole('DIGITAL_ARTIST')")
+    public ResponseEntity<ArtistPortfolio> getMyPortfolio(@AuthenticationPrincipal Long accountId) {
+        return ResponseEntity.ok(portfolioService.getMyPortfolio(accountId));
+    }
 
-        return portfolioService.updatePortfolio(id, dto);
+    @PutMapping("/me")
+    @PreAuthorize("hasRole('DIGITAL_ARTIST')")
+    public ResponseEntity<ArtistPortfolio> updatePortfolio(@AuthenticationPrincipal Long accountId,
+                                                            @RequestBody PortfolioUpdateDto dto) {
+        return ResponseEntity.ok(portfolioService.updatePortfolio(accountId, dto));
     }
 
     @GetMapping("/{id}/stats")
-    public PortfolioStatsDto getPortfolioStats(
-            @PathVariable Long id) {
-
-        return portfolioService.getPortfolioStats(id);
+    @PreAuthorize("hasRole('DIGITAL_ARTIST') or hasRole('PLATFORM_CURATOR')")
+    public ResponseEntity<PortfolioStatsDto> getPortfolioStats(@PathVariable Long id) {
+        return ResponseEntity.ok(portfolioService.getPortfolioStats(id));
     }
-
 }

@@ -1,85 +1,83 @@
 package com.example.demo.controller;
 
-import java.math.BigDecimal;
-import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
-
 import com.example.demo.dto.ArtworkCreateDto;
 import com.example.demo.dto.ArtworkListingDto;
 import com.example.demo.service.ArtworkMarketplaceService;
-
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.web.bind.annotation.*;
+
+import java.math.BigDecimal;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/artworks")
-@CrossOrigin(origins = "*")
+@RequiredArgsConstructor
 public class ArtworkController {
 
-    @Autowired
-    private ArtworkMarketplaceService artworkService;
+    private final ArtworkMarketplaceService artworkService;
 
     @PostMapping
-    @PreAuthorize("hasRole('ARTIST')")
-    public ArtworkListingDto createListing(
-            Authentication authentication,
-            @Valid @RequestBody ArtworkCreateDto dto) {
-
-        return artworkService.createListing(authentication, dto);
+    @PreAuthorize("hasRole('DIGITAL_ARTIST')")
+    public ResponseEntity<ArtworkListingDto> createListing(Authentication authentication,
+                                                            @Valid @RequestBody ArtworkCreateDto dto) {
+        Long accountId = (Long) authentication.getPrincipal();
+        ArtworkListingDto created = artworkService.createListing(accountId, dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @GetMapping
-    public List<ArtworkListingDto> exploreMarketplace(
-            @RequestParam(required = false) String category) {
-
-        return artworkService.exploreMarketplace(category);
-    }
-
-    @PostMapping("/{id}/like")
-    public String toggleLike(
-            Authentication authentication,
-            @PathVariable Long id) {
-
-        return artworkService.toggleLike(authentication, id);
-    }
-
-    @PutMapping("/{id}/status")
-    @PreAuthorize("hasRole('ARTIST')")
-    public String updateStatus(
-            Authentication authentication,
-            @PathVariable Long id,
-            @RequestParam String status) {
-
-        return artworkService.updateStatus(authentication, id, status);
-    }
-
-    @PostMapping("/{id}/view")
-    public String recordView(@PathVariable Long id) {
-
-        return artworkService.recordView(id);
+    @GetMapping("/explore")
+    public ResponseEntity<List<ArtworkListingDto>> exploreMarketplace(@RequestParam(required = false) String status) {
+        return ResponseEntity.ok(artworkService.exploreMarketplace(status));
     }
 
     @GetMapping("/search")
-    public List<ArtworkListingDto> search(
-            @RequestParam(required = false) String keyword,
-            @RequestParam(required = false) String category,
-            @RequestParam(required = false) BigDecimal minPrice,
-            @RequestParam(required = false) BigDecimal maxPrice) {
-
-        return artworkService.search(
-                keyword,
-                category,
-                minPrice,
-                maxPrice);
+    public ResponseEntity<List<ArtworkListingDto>> searchArtworks(@RequestParam(required = false) String keyword,
+                                                                    @RequestParam(required = false) String category,
+                                                                    @RequestParam(required = false) BigDecimal minPrice,
+                                                                    @RequestParam(required = false) BigDecimal maxPrice) {
+        return ResponseEntity.ok(artworkService.searchArtworks(keyword, category, minPrice, maxPrice));
     }
 
     @GetMapping("/trending")
-    public List<ArtworkListingDto> getTrending() {
-
-        return artworkService.getTrending();
+    public ResponseEntity<List<ArtworkListingDto>> getTrending() {
+        return ResponseEntity.ok(artworkService.getTrending());
     }
 
+    @GetMapping("/most-liked")
+    public ResponseEntity<List<ArtworkListingDto>> getMostLiked() {
+        return ResponseEntity.ok(artworkService.getMostLiked());
+    }
+
+    @PostMapping("/{id}/view")
+    public ResponseEntity<ArtworkListingDto> recordView(@PathVariable Long id) {
+        return ResponseEntity.ok(artworkService.recordView(id));
+    }
+
+    @PostMapping("/{id}/like")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<ArtworkListingDto> toggleLike(Authentication authentication, @PathVariable Long id) {
+        Long accountId = (Long) authentication.getPrincipal();
+        return ResponseEntity.ok(artworkService.toggleLike(accountId, id));
+    }
+
+    @PutMapping("/{id}/status")
+    @PreAuthorize("hasRole('DIGITAL_ARTIST') or hasRole('PLATFORM_CURATOR')")
+    public ResponseEntity<ArtworkListingDto> updateStatus(Authentication authentication,
+                                                           @PathVariable Long id,
+                                                           @RequestParam String newStatus) {
+        Long accountId = (Long) authentication.getPrincipal();
+        String role = authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .findFirst()
+                .map(a -> a.startsWith("ROLE_") ? a.substring(5) : a)
+                .orElse(null);
+
+        return ResponseEntity.ok(artworkService.updateStatus(accountId, id, newStatus, role));
+    }
 }

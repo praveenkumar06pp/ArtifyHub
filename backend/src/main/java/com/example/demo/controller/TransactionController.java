@@ -1,41 +1,58 @@
 package com.example.demo.controller;
 
-import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
-
 import com.example.demo.dto.TransactionResultDto;
 import com.example.demo.service.TransactionOrchestrationService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/transactions")
-@CrossOrigin(origins = "*")
+@RequiredArgsConstructor
 public class TransactionController {
 
-    @Autowired
-    private TransactionOrchestrationService transactionService;
+    private final TransactionOrchestrationService transactionService;
 
-    @PostMapping("/purchase/{artworkId}")
-    public TransactionResultDto purchaseArtwork(
-            @PathVariable Long artworkId) {
-
-        return transactionService.purchaseArtwork(artworkId);
+    @PostMapping("/checkout")
+    @PreAuthorize("hasRole('ART_COLLECTOR')")
+    public ResponseEntity<TransactionResultDto> checkout(Authentication authentication,
+                                                          @RequestParam Long artworkId) {
+        Long collectorId = (Long) authentication.getPrincipal();
+        TransactionResultDto result = transactionService.processCheckout(collectorId, artworkId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(result);
     }
 
-    @GetMapping("/collector/{collectorId}")
-    public List<TransactionResultDto> getCollectorHistory(
-            @PathVariable Long collectorId) {
-
-        return transactionService.getCollectorHistory(collectorId);
+    @PostMapping("/purchase")
+    @PreAuthorize("hasRole('ART_COLLECTOR')")
+    public ResponseEntity<TransactionResultDto> purchase(Authentication authentication,
+                                                          @RequestParam Long artworkId) {
+        Long collectorId = (Long) authentication.getPrincipal();
+        TransactionResultDto result = transactionService.processCheckout(collectorId, artworkId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(result);
     }
 
-    @GetMapping("/admin")
-    @PreAuthorize("hasRole('ADMIN')")
-    public List<TransactionResultDto> getPlatformTransactions() {
-
-        return transactionService.getPlatformTransactions();
+    @GetMapping("/history")
+    @PreAuthorize("hasRole('ART_COLLECTOR')")
+    public ResponseEntity<List<TransactionResultDto>> history(Authentication authentication) {
+        Long collectorId = (Long) authentication.getPrincipal();
+        return ResponseEntity.ok(transactionService.getCollectorHistory(collectorId));
     }
 
+    @GetMapping("/my-vault")
+    @PreAuthorize("hasRole('ART_COLLECTOR')")
+    public ResponseEntity<List<TransactionResultDto>> myVault(Authentication authentication) {
+        Long collectorId = (Long) authentication.getPrincipal();
+        return ResponseEntity.ok(transactionService.getCollectorHistory(collectorId));
+    }
+
+    @GetMapping("/platform")
+    @PreAuthorize("hasRole('PLATFORM_CURATOR')")
+    public ResponseEntity<List<TransactionResultDto>> platformTransactions() {
+        return ResponseEntity.ok(transactionService.getPlatformTransactions());
+    }
 }
