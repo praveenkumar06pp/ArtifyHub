@@ -37,10 +37,10 @@ public class ArtworkController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<ArtworkListingDto>> searchArtworks(@RequestParam(required = false) String keyword,
-                                                                    @RequestParam(required = false) String category,
-                                                                    @RequestParam(required = false) BigDecimal minPrice,
-                                                                    @RequestParam(required = false) BigDecimal maxPrice) {
+    public ResponseEntity<List<ArtworkListingDto>> search(@RequestParam(required = false) String keyword,
+                                                            @RequestParam(required = false) String category,
+                                                            @RequestParam(required = false) BigDecimal minPrice,
+                                                            @RequestParam(required = false) BigDecimal maxPrice) {
         return ResponseEntity.ok(artworkService.searchArtworks(keyword, category, minPrice, maxPrice));
     }
 

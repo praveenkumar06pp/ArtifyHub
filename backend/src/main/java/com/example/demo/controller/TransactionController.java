@@ -52,7 +52,7 @@ public class TransactionController {
 
     @GetMapping("/platform")
     @PreAuthorize("hasRole('PLATFORM_CURATOR')")
-    public ResponseEntity<List<TransactionResultDto>> platformTransactions() {
+    public ResponseEntity<List<TransactionResultDto>> getPlatformTransactions() {
         return ResponseEntity.ok(transactionService.getPlatformTransactions());
     }
 }
