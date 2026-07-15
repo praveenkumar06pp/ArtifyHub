@@ -17,9 +17,9 @@ public class OpenApiConfig {
 
         return new OpenAPI()
                 .info(new Info()
-                        .title("SkillSprint API")
+                        .title("ArtifyHub API")
                         .version("1.0")
-                        .description("SkillSprint Learning Management REST API"))
+                        .description("ArtifyHub Digital Art Marketplace REST API"))
                 .addSecurityItem(new SecurityRequirement()
                         .addList(securitySchemeName))
                 .schemaRequirement(
