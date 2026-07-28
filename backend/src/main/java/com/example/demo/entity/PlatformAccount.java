@@ -123,7 +123,7 @@ public class PlatformAccount {
 
     @JsonIgnore
     @OneToMany(mappedBy = "account", fetch = FetchType.LAZY)
-    private List<WishlistItem> wishlistItems;
+    private List<Wishlistitem> wishlistItems;
 
     @JsonIgnore
     @OneToMany(mappedBy = "follower", fetch = FetchType.LAZY)
