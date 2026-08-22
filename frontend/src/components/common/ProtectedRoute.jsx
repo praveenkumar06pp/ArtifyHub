@@ -1,0 +1,15 @@
+import React from "react";
+import { useSelector } from "react-redux";
+import { Navigate, useLocation } from "react-router-dom";
+
+// Route wrapper that redirects unauthenticated users to /login.
+export default function ProtectedRoute({ children }) {
+  const token = useSelector((state) => state.auth.token);
+  const location = useLocation();
+
+  if (!token) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  return children;
+}
