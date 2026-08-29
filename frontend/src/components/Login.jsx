@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate, useLocation } from "react-router-dom";
-import { login, register } from "../../services/authService";
-import { setAuth } from "../../store/slices/authSlice";
-import { showToast } from "../../store/slices/uiSlice";
+import { login, register } from "../services/authService";
+import { setAuth } from "../store/slices/authSlice";
+import { showToast } from "../store/slices/uiSlice";
 
 // Combined authentication and registration entry page that toggles between
 // Sign In and Create Account modes.
