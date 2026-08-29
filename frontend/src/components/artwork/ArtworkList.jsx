@@ -151,7 +151,9 @@ export default function ArtworkList() {
               <p>{artwork.viewCount} views</p>
               <p className="price">${artwork.price}</p>
               <span className="badge category-badge">{artwork.category}</span>
-              <span className="badge status-badge">{artwork.availabilityStatus}</span>
+              <span className={`badge status-badge status-${artwork.availabilityStatus?.toLowerCase()}`}>
+                {artwork.availabilityStatus}
+              </span>
 
               {role === "ART_COLLECTOR" && artwork.availabilityStatus === "AVAILABLE" && (
                 <button
