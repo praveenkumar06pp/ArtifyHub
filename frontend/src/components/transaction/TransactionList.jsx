@@ -16,19 +16,20 @@ export default function TransactionList() {
     if (!accountId) return;
 
     let isMounted = true;
-    setLoading(true);
 
-    transactionService
-      .getMyTransactions()
-      .then((response) => {
-        if (isMounted) setItems(response.data);
-      })
-      .catch(() => {
+    const loadTransactions = async () => {
+      setLoading(true);
+      try {
+        const response = await transactionService.getMyTransactions();
+        if (isMounted) setItems(response?.data ?? []);
+      } catch (err) {
         dispatch(showToast("Failed to load purchases", "error"));
-      })
-      .finally(() => {
+      } finally {
         if (isMounted) setLoading(false);
-      });
+      }
+    };
+
+    loadTransactions();
 
     return () => {
       isMounted = false;

@@ -17,7 +17,7 @@ export default function WishlistPage() {
     setLoading(true);
     try {
       const response = await transactionService.getWishlist();
-      setItems(response.data);
+      setItems(response?.data ?? []);
     } finally {
       setLoading(false);
     }
