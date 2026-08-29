@@ -61,7 +61,7 @@ export default function Login() {
       <div className="login-tabs">
         <button
           type="button"
-          aria-label="Sign In tab"
+          aria-label="Show login form"
           className={mode === "signin" ? "active" : ""}
           onClick={() => setMode("signin")}
         >
@@ -69,7 +69,7 @@ export default function Login() {
         </button>
         <button
           type="button"
-          aria-label="Create Account tab"
+          aria-label="Show registration form"
           className={mode === "signup" ? "active" : ""}
           onClick={() => setMode("signup")}
         >
