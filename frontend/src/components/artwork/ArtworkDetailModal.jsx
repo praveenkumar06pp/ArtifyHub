@@ -15,7 +15,9 @@ export default function ArtworkDetailModal({ artwork, onLike, onBuy, onClose }) 
         {artwork.mediaUrl && <img src={artwork.mediaUrl} alt={artwork.title} />}
 
         <span className="badge category-badge">{artwork.category}</span>
-        <span className="badge status-badge">{artwork.availabilityStatus}</span>
+        <span className={`badge status-badge status-${artwork.availabilityStatus?.toLowerCase()}`}>
+          {artwork.availabilityStatus}
+        </span>
 
         <p className="description">{artwork.description}</p>
         <p className="tags">{artwork.tags}</p>
