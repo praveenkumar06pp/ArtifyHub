@@ -18,19 +18,26 @@ export default function WishlistPage() {
     try {
       const response = await transactionService.getWishlist();
       setItems(response?.data ?? []);
+    } catch (err) {
+      setItems([]);
+      dispatch(showToast("Failed to load wishlist", "error"));
     } finally {
       setLoading(false);
     }
-  }, [accountId]);
+  }, [accountId, dispatch]);
 
   useEffect(() => {
     loadWishlist();
   }, [loadWishlist]);
 
   const handleRemove = async (artworkId) => {
-    await transactionService.toggleWishlist(artworkId);
-    dispatch(showToast("Removed from wishlist"));
-    loadWishlist();
+    try {
+      await transactionService.toggleWishlist(artworkId);
+      dispatch(showToast("Removed from wishlist"));
+      loadWishlist();
+    } catch (err) {
+      dispatch(showToast("Failed to update wishlist", "error"));
+    }
   };
 
   if (!accountId) {
