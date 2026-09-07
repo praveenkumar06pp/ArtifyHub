@@ -157,7 +157,7 @@ public class ArtworkMarketplaceService {
                 .description(artwork.getDescription())
                 .price(artwork.getPrice())
                 .mediaUrl(artwork.getMediaUrl())
-                .availabilityStatus(artwork.getAvailabilityStatus())
+                .availabilityStatus(artwork.getAvailabilityStatus() != null ? artwork.getAvailabilityStatus().name() : null)
                 .category(artwork.getCategory())
                 .tags(artwork.getTags())
                 .likeCount(artwork.getLikeCount())
