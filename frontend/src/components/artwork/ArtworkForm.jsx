@@ -13,6 +13,8 @@ const CATEGORY_OPTIONS = [
   "Pixel Art",
 ];
 
+const MAX_FILE_SIZE_MB = 3;
+
 // Modal form for publishing a new artwork listing.
 export default function ArtworkForm({ onClose }) {
   const dispatch = useDispatch();
@@ -24,6 +26,37 @@ export default function ArtworkForm({ onClose }) {
   const [category, setCategory] = useState(CATEGORY_OPTIONS[0]);
   const [tags, setTags] = useState("");
   const [loading, setLoading] = useState(false);
+  const [fileName, setFileName] = useState("");
+
+  const handleFileSelect = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      dispatch(showToast("Please select an image file", "error"));
+      return;
+    }
+
+    if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+      dispatch(showToast(`Image must be under ${MAX_FILE_SIZE_MB}MB`, "error"));
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      setMediaUrl(reader.result); // base64 data URL
+      setFileName(file.name);
+    };
+    reader.onerror = () => {
+      dispatch(showToast("Failed to read image file", "error"));
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleUrlChange = (e) => {
+    setMediaUrl(e.target.value);
+    setFileName("");
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -60,11 +93,21 @@ export default function ArtworkForm({ onClose }) {
         <h2>{"\uD83C\uDFA8 Upload Artwork"}</h2>
 
         <form onSubmit={handleSubmit}>
+          <label className="field-label">Upload Image from Device</label>
+          <input type="file" accept="image/*" onChange={handleFileSelect} />
+          {fileName && <p className="file-picked-name">Selected: {fileName}</p>}
+
+          <div className="field-divider">
+            <span>OR</span>
+          </div>
+
+          <label className="field-label">Paste Image URL</label>
           <input
             type="text"
             placeholder="https://..."
-            value={mediaUrl}
-            onChange={(e) => setMediaUrl(e.target.value)}
+            value={fileName ? "" : mediaUrl}
+            onChange={handleUrlChange}
+            disabled={!!fileName}
           />
 
           {mediaUrl && (
