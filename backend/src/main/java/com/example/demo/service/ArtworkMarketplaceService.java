@@ -40,7 +40,7 @@ public class ArtworkMarketplaceService {
                 .mediaUrl(dto.getMediaUrl())
                 .category(dto.getCategory())
                 .tags(dto.getTags())
-                .availabilityStatus("AVAILABLE")
+                .availabilityStatus(ArtworkListing.AvailabilityStatus.AVAILABLE)
                 .likeCount(0)
                 .viewCount(0)
                 .isFeatured(false)
@@ -54,10 +54,12 @@ public class ArtworkMarketplaceService {
     public List<ArtworkListingDto> exploreMarketplace(String status) {
         List<ArtworkListing> listings;
         if (status != null) {
-            listings = artworkRepository.findByAvailabilityStatusOrderByCreatedAtDesc(status);
+            ArtworkListing.AvailabilityStatus statusEnum =
+                    ArtworkListing.AvailabilityStatus.valueOf(status.toUpperCase());
+            listings = artworkRepository.findByAvailabilityStatusOrderByCreatedAtDesc(statusEnum);
         } else {
             listings = artworkRepository.findAllByOrderByCreatedAtDesc().stream()
-                    .filter(a -> !"HIDDEN".equals(a.getAvailabilityStatus()))
+                    .filter(a -> a.getAvailabilityStatus() != ArtworkListing.AvailabilityStatus.HIDDEN)
                     .collect(Collectors.toList());
         }
         return listings.stream().map(this::mapToDto).collect(Collectors.toList());
@@ -98,7 +100,7 @@ public class ArtworkMarketplaceService {
             }
         }
 
-        artwork.setAvailabilityStatus(newStatus);
+        artwork.setAvailabilityStatus(ArtworkListing.AvailabilityStatus.valueOf(newStatus.toUpperCase()));
         artwork = artworkRepository.save(artwork);
         return mapToDto(artwork);
     }

@@ -10,7 +10,7 @@ import java.util.List;
 
 public interface ArtworkListingRepository extends JpaRepository<ArtworkListing, Long> {
 
-    List<ArtworkListing> findByAvailabilityStatusOrderByCreatedAtDesc(String status);
+    List<ArtworkListing> findByAvailabilityStatusOrderByCreatedAtDesc(ArtworkListing.AvailabilityStatus status);
 
     List<ArtworkListing> findAllByOrderByCreatedAtDesc();
 

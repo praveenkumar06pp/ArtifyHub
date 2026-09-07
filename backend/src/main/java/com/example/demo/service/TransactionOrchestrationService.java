@@ -37,7 +37,7 @@ public class TransactionOrchestrationService {
         ArtworkListing artwork = artworkRepository.findById(artworkId)
                 .orElseThrow(() -> new ResourceNotFoundException("Artwork not found"));
 
-        if (!"AVAILABLE".equals(artwork.getAvailabilityStatus())) {
+        if (artwork.getAvailabilityStatus() != ArtworkListing.AvailabilityStatus.AVAILABLE) {
             throw new BusinessValidationException("Artwork is no longer available");
         }
 
@@ -45,7 +45,7 @@ public class TransactionOrchestrationService {
             throw new BusinessValidationException("You cannot buy your own artwork");
         }
 
-        artwork.setAvailabilityStatus("SOLD");
+        artwork.setAvailabilityStatus(ArtworkListing.AvailabilityStatus.SOLD);
         artwork = artworkRepository.save(artwork);
 
         ArtTransaction transaction = ArtTransaction.builder()
