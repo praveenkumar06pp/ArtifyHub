@@ -14,13 +14,17 @@ public interface ArtworkListingRepository extends JpaRepository<ArtworkListing, 
 
     List<ArtworkListing> findAllByOrderByCreatedAtDesc();
 
-    @Query("SELECT a FROM ArtworkListing a WHERE " +
-           "(:keyword IS NULL OR LOWER(a.title) LIKE LOWER(CONCAT('%', CAST(:keyword AS string), '%')) " +
-           "OR LOWER(a.description) LIKE LOWER(CONCAT('%', CAST(:keyword AS string), '%'))) " +
+    // ✅ FIXED: switched to nativeQuery = true to bypass a Hibernate 6.4.4
+    // HQL validator bug that rejects LOWER(:param) when the same param is
+    // also used in an IS NULL check, even when CAST is applied.
+    @Query(value = "SELECT * FROM artwork_listing a WHERE " +
+           "(:keyword IS NULL OR LOWER(a.title) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
+           "OR LOWER(a.description) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
            "AND (:category IS NULL OR a.category = :category) " +
            "AND (:minPrice IS NULL OR a.price >= :minPrice) " +
            "AND (:maxPrice IS NULL OR a.price <= :maxPrice) " +
-           "ORDER BY a.createdAt DESC")
+           "ORDER BY a.created_at DESC",
+           nativeQuery = true)
     List<ArtworkListing> searchArtworks(@Param("keyword") String keyword,
                                          @Param("category") String category,
                                          @Param("minPrice") BigDecimal minPrice,
