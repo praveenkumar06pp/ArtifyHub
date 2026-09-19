@@ -14,7 +14,7 @@ public interface ArtworkListingRepository extends JpaRepository<ArtworkListing, 
 
     List<ArtworkListing> findAllByOrderByCreatedAtDesc();
 
-    List<ArtworkListing> findByPortfolioIdOrderByCreatedAtDesc(Long portfolioId);
+    
 
     // ✅ FIXED: switched to nativeQuery = true to bypass a Hibernate 6.4.4
     // HQL validator bug that rejects LOWER(:param) when the same param is
