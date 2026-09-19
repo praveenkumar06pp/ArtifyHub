@@ -115,12 +115,7 @@ public class ArtworkMarketplaceService {
         return mapToDto(artwork);
     }
 
-    @Transactional(readOnly = true)
-    public List<ArtworkListingDto> getMyListings(Long accountId) {
-        ArtistPortfolio portfolio = portfolioService.getMyPortfolio(accountId);
-        return artworkRepository.findByPortfolioIdOrderByCreatedAtDesc(portfolio.getId())
-            .stream().map(this::mapToDto).collect(Collectors.toList());
-    }
+    
 
     @Transactional
     public ArtworkListingDto toggleLike(Long accountId, Long artworkId) {
