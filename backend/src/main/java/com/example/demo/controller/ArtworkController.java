@@ -35,7 +35,10 @@ public class ArtworkController {
     public ResponseEntity<List<ArtworkListingDto>> exploreMarketplace(@RequestParam(required = false) String status) {
         return ResponseEntity.ok(artworkService.exploreMarketplace(status));
     }
-
+    @GetMapping("/my-listings")
+    public ResponseEntity<List<ArtworkListingDto>> getMyListings(@AuthenticationPrincipal ... principal) {
+    return ResponseEntity.ok(artworkMarketplaceService.getMyListings(principal.getAccountId()));
+    }
     @GetMapping("/search")
     public ResponseEntity<List<ArtworkListingDto>> search(@RequestParam(required = false) String keyword,
                                                             @RequestParam(required = false) String category,
